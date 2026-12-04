@@ -5,7 +5,10 @@ export async function logRow(table: "events" | "ai_logs", row: Record<string, un
   console.log(`[${table}]`, JSON.stringify(row));
   const url = process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url || !key) return;
+  if (!url || !key) {
+    console.warn(`[supabase] not configured (SUPABASE_URL ${url ? "set" : "missing"}, SUPABASE_SERVICE_ROLE_KEY ${key ? "set" : "missing"})`);
+    return;
+  }
   try {
     const headers: Record<string, string> = {
       apikey: key,
@@ -21,6 +24,7 @@ export async function logRow(table: "events" | "ai_logs", row: Record<string, un
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) console.error(`[${table}] Supabase insert failed: HTTP ${res.status}`, await res.text());
+    else console.log(`[${table}] saved to Supabase`);
   } catch (err) {
     console.error(`[${table}] Supabase insert failed`, err);
   }
