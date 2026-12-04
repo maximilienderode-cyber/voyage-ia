@@ -7,17 +7,20 @@ export async function logRow(table: "events" | "ai_logs", row: Record<string, un
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return;
   try {
-    await fetch(`${url}/rest/v1/${table}`, {
+    const headers: Record<string, string> = {
+      apikey: key,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    };
+    // Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys go in apikey only.
+    if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
+    const res = await fetch(`${url.replace(/\/+$/, "")}/rest/v1/${table}`, {
       method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
+      headers,
       body: JSON.stringify(row),
       signal: AbortSignal.timeout(3000),
     });
+    if (!res.ok) console.error(`[${table}] Supabase insert failed: HTTP ${res.status}`, await res.text());
   } catch (err) {
     console.error(`[${table}] Supabase insert failed`, err);
   }
