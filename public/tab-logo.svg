@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 90" role="img" aria-label="TAB – Your Travel AI Buddy">
+  <g transform="translate(8 8)">
+    <rect width="64" height="64" rx="16" fill="#a8461d"/>
+    <path d="M31 11C21.6 11 14 18.4 14 27.6 14 40 31 53 31 53S48 40 48 27.6C48 18.4 40.4 11 31 11Z" fill="#ffffff"/>
+    <path d="M31 18.5Q32.3 26.3 40 27.6 32.3 28.9 31 36.7 29.7 28.9 22 27.6 29.7 26.3 31 18.5Z" fill="#a8461d"/>
+    <path d="M52 8Q52.7 12.3 57 13 52.7 13.7 52 18 51.3 13.7 47 13 51.3 12.3 52 8Z" fill="#ffffff"/>
+  </g>
+  <text x="88" y="50" font-family="'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#2b1d16">TAB</text>
+  <text x="90" y="68" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#a8461d">YOUR TRAVEL AI BUDDY</text>
+  <text x="90" y="82" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="10" font-style="italic" fill="#6b5a50">by Max Tours</text>
+</svg>

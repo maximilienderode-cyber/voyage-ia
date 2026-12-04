@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* "Carnet de voyage" palette — every text/background pair checked for WCAG AA contrast */
+:root {
+  --paper: #faf5ea;        /* page */
+  --card: #fffdf8;         /* cards */
+  --ink: #2b2118;          /* main text */
+  --ink-soft: #5e4f40;     /* secondary text (7:1 on paper) */
+  --line: #e3d6c1;         /* borders */
+  --terracotta: #a8461d;   /* accent, buttons (5.6:1 with white) */
+  --terracotta-dark: #8a3814;
+  --sage: #2f5d50;         /* route button (7.4:1 with white) */
+  --sage-dark: #244a40;
+  --sand: #f1e4cc;         /* chips, pills */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1612;
+    --card: #261f19;
+    --ink: #f5ecdd;
+    --ink-soft: #cdbca5;
+    --line: #43372c;
+    --terracotta: #c2582b;
+    --terracotta-dark: #a8461d;
+    --sage: #3d7a68;
+    --sage-dark: #2f5d50;
+    --sand: #3a3028;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-sage: var(--sage);
+  --color-sage-dark: var(--sage-dark);
+  --color-sand: var(--sand);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-jakarta), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+/* Always-visible keyboard focus (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-in {
+    animation: card-in 0.35s ease-out both;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
