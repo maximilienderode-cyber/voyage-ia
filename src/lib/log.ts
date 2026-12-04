@@ -3,8 +3,8 @@
 
 export async function logRow(table: "events" | "ai_logs", row: Record<string, unknown>) {
   console.log(`[${table}]`, JSON.stringify(row));
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !key) return;
   try {
     const headers: Record<string, string> = {
